@@ -6,43 +6,47 @@ use Illuminate\Http\Request;
 
 class CarController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        return "Car list";
+        $cars = ['Nissan', 'BMW', 'Tesla'];
+        return response()->json([
+            'message' => 'Car list',
+            'data' => ['cars' => $cars],
+            'error' => false
+        ], 200);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(string $car)
+    public function store(Request $request)
     {
-        return 'Store:'.$car;
+        $request->validate(['name' => 'required|string']);
+
+        $car = $request->input('name');
+
+        return response()->json([
+            'message' => "$car created",
+            'data' => ['car' => $car]
+        ], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $car)
+    public function show($car)
     {
-        return 'Show:'.$car;
+        return response()->json([
+            'message' => 'Car details',
+            'data' => ['car' => $car]
+        ], 200);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $car)
+    public function update(Request $request, $car)
     {
-        return 'Update:'.$car;
+        return response()->json([
+            'message' => "$car updated"
+        ], 200);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function delete(string $car)
+    public function destroy($car)
     {
-        return 'Delete:'.$car;
+        return response()->json([
+            'message' => "$car deleted"
+        ], 200);
     }
 }

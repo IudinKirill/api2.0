@@ -6,58 +6,47 @@ use Illuminate\Http\Request;
 
 class CountryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
         $countries = ['Russia', 'USA', 'China'];
         return response()->json([
             'message' => 'Country list',
-            'data' =>[
-               'countries' => $countries
-            ],
+            'data' => ['countries' => $countries],
             'error' => false
         ], 200);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(string $country)
+    public function store(Request $request)
     {
-        return response()->json(
-            ["$country created"]
-        , 204);
+        $request->validate(['name' => 'required|string']);
+
+        $country = $request->input('name');
+
+        return response()->json([
+            'message' => "$country created",
+            'data' => ['country' => $country]
+        ], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $country)
+    public function show($country)
     {
-                return response()->json(
-            ["country: $country"]
-        , 204);
+        return response()->json([
+            'message' => 'Country details',
+            'data' => ['country' => $country]
+        ], 200);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $country)
+    public function update(Request $request, $country)
     {
-                return response()->json(
-            ["$country updated"]
-        , 204);
+        return response()->json([
+            'message' => "$country updated"
+        ], 200);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function delete(string $country)
+    public function destroy($country)
     {
-        return response()->json(
-            ["$country deleted"]
-        , 204);
+        return response()->json([
+            'message' => "$country deleted"
+        ], 200);
     }
 }
